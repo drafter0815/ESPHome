@@ -1,0 +1,8 @@
+(kicad_sch (version 20230121) (generator "codex")
+  (paper "A4")
+  (title_block (title "IR_Senderleiste") (rev "v0.2"))
+  (sheet_instances (path "/" (page "1")))
+  (text "8x IR LED 940nm + 8x series resistor (220R/330R), JST-XH" (at 30 35 0)
+    (effects (font (size 1.27 1.27)))
+  )
+)
