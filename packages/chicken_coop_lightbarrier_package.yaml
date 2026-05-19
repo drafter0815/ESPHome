@@ -1,0 +1,250 @@
+substitutions:
+  coop_scan_interval: 250ms
+  coop_settle_time: 5ms
+
+i2c:
+  id: coop_i2c
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+  frequency: 100kHz
+
+mcp23017:
+  - id: coop_mcp
+    address: 0x20
+
+switch:
+  - platform: gpio
+    id: led_en_1
+    internal: true
+    pin:
+      mcp23xxx: coop_mcp
+      number: 9
+      mode:
+        output: true
+  - platform: gpio
+    id: led_en_2
+    internal: true
+    pin:
+      mcp23xxx: coop_mcp
+      number: 10
+      mode:
+        output: true
+  - platform: gpio
+    id: led_en_3
+    internal: true
+    pin:
+      mcp23xxx: coop_mcp
+      number: 11
+      mode:
+        output: true
+  - platform: gpio
+    id: led_en_4
+    internal: true
+    pin:
+      mcp23xxx: coop_mcp
+      number: 12
+      mode:
+        output: true
+  - platform: gpio
+    id: led_en_5
+    internal: true
+    pin:
+      mcp23xxx: coop_mcp
+      number: 13
+      mode:
+        output: true
+  - platform: gpio
+    id: led_en_6
+    internal: true
+    pin:
+      mcp23xxx: coop_mcp
+      number: 14
+      mode:
+        output: true
+  - platform: gpio
+    id: led_en_7
+    internal: true
+    pin:
+      mcp23xxx: coop_mcp
+      number: 15
+      mode:
+        output: true
+  - platform: gpio
+    id: led_en_8
+    internal: true
+    pin:
+      mcp23xxx: coop_mcp
+      number: 7
+      mode:
+        output: true
+
+binary_sensor:
+  - platform: gpio
+    id: rx_raw_1
+    internal: true
+    pin:
+      mcp23xxx: coop_mcp
+      number: 0
+      mode:
+        input: true
+  - platform: gpio
+    id: rx_raw_2
+    internal: true
+    pin:
+      mcp23xxx: coop_mcp
+      number: 1
+      mode:
+        input: true
+  - platform: gpio
+    id: rx_raw_3
+    internal: true
+    pin:
+      mcp23xxx: coop_mcp
+      number: 2
+      mode:
+        input: true
+  - platform: gpio
+    id: rx_raw_4
+    internal: true
+    pin:
+      mcp23xxx: coop_mcp
+      number: 3
+      mode:
+        input: true
+  - platform: gpio
+    id: rx_raw_5
+    internal: true
+    pin:
+      mcp23xxx: coop_mcp
+      number: 4
+      mode:
+        input: true
+  - platform: gpio
+    id: rx_raw_6
+    internal: true
+    pin:
+      mcp23xxx: coop_mcp
+      number: 5
+      mode:
+        input: true
+  - platform: gpio
+    id: rx_raw_7
+    internal: true
+    pin:
+      mcp23xxx: coop_mcp
+      number: 6
+      mode:
+        input: true
+  - platform: gpio
+    id: rx_raw_8
+    internal: true
+    pin:
+      mcp23xxx: coop_mcp
+      number: 8
+      mode:
+        input: true
+
+  - platform: template
+    id: beam_blocked_1
+    name: Lichtschranke 1 blockiert
+  - platform: template
+    id: beam_blocked_2
+    name: Lichtschranke 2 blockiert
+  - platform: template
+    id: beam_blocked_3
+    name: Lichtschranke 3 blockiert
+  - platform: template
+    id: beam_blocked_4
+    name: Lichtschranke 4 blockiert
+  - platform: template
+    id: beam_blocked_5
+    name: Lichtschranke 5 blockiert
+  - platform: template
+    id: beam_blocked_6
+    name: Lichtschranke 6 blockiert
+  - platform: template
+    id: beam_blocked_7
+    name: Lichtschranke 7 blockiert
+  - platform: template
+    id: beam_blocked_8
+    name: Lichtschranke 8 blockiert
+
+  - platform: template
+    id: beam_blocked_any
+    name: Lichtschranke blockiert
+
+interval:
+  - interval: ${coop_scan_interval}
+    then:
+      - switch.turn_off: led_en_1
+      - switch.turn_off: led_en_2
+      - switch.turn_off: led_en_3
+      - switch.turn_off: led_en_4
+      - switch.turn_off: led_en_5
+      - switch.turn_off: led_en_6
+      - switch.turn_off: led_en_7
+      - switch.turn_off: led_en_8
+
+      - switch.turn_on: led_en_1
+      - delay: ${coop_settle_time}
+      - binary_sensor.template.publish:
+          id: beam_blocked_1
+          state: !lambda 'return id(rx_raw_1).state;'
+      - switch.turn_off: led_en_1
+
+      - switch.turn_on: led_en_2
+      - delay: ${coop_settle_time}
+      - binary_sensor.template.publish:
+          id: beam_blocked_2
+          state: !lambda 'return id(rx_raw_2).state;'
+      - switch.turn_off: led_en_2
+
+      - switch.turn_on: led_en_3
+      - delay: ${coop_settle_time}
+      - binary_sensor.template.publish:
+          id: beam_blocked_3
+          state: !lambda 'return id(rx_raw_3).state;'
+      - switch.turn_off: led_en_3
+
+      - switch.turn_on: led_en_4
+      - delay: ${coop_settle_time}
+      - binary_sensor.template.publish:
+          id: beam_blocked_4
+          state: !lambda 'return id(rx_raw_4).state;'
+      - switch.turn_off: led_en_4
+
+      - switch.turn_on: led_en_5
+      - delay: ${coop_settle_time}
+      - binary_sensor.template.publish:
+          id: beam_blocked_5
+          state: !lambda 'return id(rx_raw_5).state;'
+      - switch.turn_off: led_en_5
+
+      - switch.turn_on: led_en_6
+      - delay: ${coop_settle_time}
+      - binary_sensor.template.publish:
+          id: beam_blocked_6
+          state: !lambda 'return id(rx_raw_6).state;'
+      - switch.turn_off: led_en_6
+
+      - switch.turn_on: led_en_7
+      - delay: ${coop_settle_time}
+      - binary_sensor.template.publish:
+          id: beam_blocked_7
+          state: !lambda 'return id(rx_raw_7).state;'
+      - switch.turn_off: led_en_7
+
+      - switch.turn_on: led_en_8
+      - delay: ${coop_settle_time}
+      - binary_sensor.template.publish:
+          id: beam_blocked_8
+          state: !lambda 'return id(rx_raw_8).state;'
+      - switch.turn_off: led_en_8
+
+      - binary_sensor.template.publish:
+          id: beam_blocked_any
+          state: !lambda |-
+            return id(beam_blocked_1).state || id(beam_blocked_2).state || id(beam_blocked_3).state ||
+                   id(beam_blocked_4).state || id(beam_blocked_5).state || id(beam_blocked_6).state ||
+                   id(beam_blocked_7).state || id(beam_blocked_8).state;
