@@ -1,0 +1,8 @@
+(kicad_sch (version 20230121) (generator "codex")
+  (paper "A4")
+  (title_block (title "IR_Empfaengerleiste") (rev "v0.2"))
+  (sheet_instances (path "/" (page "1")))
+  (text "8x TSSP4038/TSSP58038 + local decoupling + JST-XH" (at 30 35 0)
+    (effects (font (size 1.27 1.27)))
+  )
+)
