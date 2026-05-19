@@ -1,0 +1,17 @@
+Function,Channel,MCP23017_Port,ESPHome_Logical_Pin,Direction
+RX,1,GPA0,0,Input
+RX,2,GPA1,1,Input
+RX,3,GPA2,2,Input
+RX,4,GPA3,3,Input
+RX,5,GPA4,4,Input
+RX,6,GPA5,5,Input
+RX,7,GPA6,6,Input
+RX,8,GPB0,8,Input
+LED_Enable,1,GPB1,9,Output
+LED_Enable,2,GPB2,10,Output
+LED_Enable,3,GPB3,11,Output
+LED_Enable,4,GPB4,12,Output
+LED_Enable,5,GPB5,13,Output
+LED_Enable,6,GPB6,14,Output
+LED_Enable,7,GPB7,15,Output
+LED_Enable,8,GPA7,7,Output
